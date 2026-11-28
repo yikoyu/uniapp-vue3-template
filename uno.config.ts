@@ -58,8 +58,14 @@ export default defineConfig({
           'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)',
       },
     ],
-    ['pt-safe', { 'padding-top': 'env(safe-area-inset-top)' }],
-    ['pb-safe', { 'padding-bottom': 'env(safe-area-inset-bottom)' }],
+    [
+      'pt-safe',
+      { 'padding-top': 'env(safe-area-inset-top)' },
+    ],
+    [
+      'pb-safe',
+      { 'padding-bottom': 'env(safe-area-inset-bottom)' },
+    ],
   ],
   theme: {
     colors: {

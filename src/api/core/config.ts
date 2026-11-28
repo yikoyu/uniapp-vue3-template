@@ -44,7 +44,9 @@ export class ApiResponseConfig {
     const status = ApiResponseConfig.statusOf(json)
     const { successCode } = meta || {}
     if (successCode !== undefined) {
-      const codes = Array.isArray(successCode) ? successCode : [successCode]
+      const codes = Array.isArray(successCode)
+        ? successCode
+        : [successCode]
       return codes.includes(status)
     }
     return ApiResponseConfig.successCodes.includes(status)

@@ -155,8 +155,15 @@ function handleTouchMove(event: TouchEvent) {
   if (data.loaded && data.startX !== undefined) {
     const x = INITIAL_X + (event.touches[0].clientX - data.startX)
     console.log('x :>> ', x, event.touches[0].clientX)
-    const [min, max] = [0, uni.upx2px(BG_WIDTH - THUMB_WIDTH)] // 确保不会超出边界【BG_WIDTH是父元素的宽度、THUMB_WIDTH是自身元素的宽度】
-    data.sliderX = x < min ? min : x > max ? max : x
+    const [min, max] = [
+      0,
+      uni.upx2px(BG_WIDTH - THUMB_WIDTH),
+    ] // 确保不会超出边界【BG_WIDTH是父元素的宽度、THUMB_WIDTH是自身元素的宽度】
+    data.sliderX = x < min
+      ? min
+      : x > max
+        ? max
+        : x
 
     captchaTrack.trackList.push({
       x: data.sliderX,

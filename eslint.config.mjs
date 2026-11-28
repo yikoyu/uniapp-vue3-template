@@ -15,8 +15,12 @@ export default antfu({
     '**/lib/**',
   ],
   rules: {
-    'no-console': process.env.NODE_ENV === 'production' ? 'off' : 'off',
-    'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
+    'no-console': process.env.NODE_ENV === 'production'
+      ? 'off'
+      : 'off',
+    'no-debugger': process.env.NODE_ENV === 'production'
+      ? 'error'
+      : 'off',
     'unused-imports/no-unused-vars': 'off',
     'eslint-comments/no-unlimited-disable': 'off',
   },
