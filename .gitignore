@@ -21,3 +21,5 @@ dist
 *.sw?
 
 types/_*.d.ts
+.workbuddy/memory
+.workbuddy-ai/memory
