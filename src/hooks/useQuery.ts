@@ -114,7 +114,9 @@ export function useQuery(key: MaybeRefOrGetter<string>, options: UseQueryOptions
       ? key()
       : unref(key)
 
-  const value = computed(() => (keyStr != null ? query.value[keyStr] : null))
+  const value = computed(() => (keyStr != null
+    ? query.value[keyStr]
+    : null))
 
   return value
 }

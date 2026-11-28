@@ -151,7 +151,9 @@ export default defineMock({
     const TOTALROWS = 123
 
     const start = (pageNo - 1) * pageSize
-    const limit = TOTALROWS > (start + pageSize) ? pageSize : TOTALROWS - start
+    const limit = TOTALROWS > (start + pageSize)
+      ? pageSize
+      : TOTALROWS - start
 
     const rows = Array.from({ length: limit }).fill(null).map((k, i) => ({
       id: String(i + start + 1),

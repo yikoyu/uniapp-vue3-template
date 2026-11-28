@@ -95,8 +95,18 @@ export class Modal {
   static confirm(content: string, confirmText?: string, cancelText?: string): Promise<boolean>
   static confirm(optionsOrContent: string | ModalOptions, confirmText = '确定', cancelText = '取消') {
     const opts = typeof optionsOrContent === 'string'
-      ? { title: '提示', content: optionsOrContent, confirmText, cancelText }
-      : { title: '提示', confirmText: '确定', cancelText: '取消', ...optionsOrContent }
+      ? {
+          title: '提示',
+          content: optionsOrContent,
+          confirmText,
+          cancelText,
+        }
+      : {
+          title: '提示',
+          confirmText: '确定',
+          cancelText: '取消',
+          ...optionsOrContent,
+        }
 
     return new Promise<boolean>((resolve, reject) => {
       uni.showModal({

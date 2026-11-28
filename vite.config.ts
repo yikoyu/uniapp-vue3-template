@@ -26,7 +26,9 @@ export default defineConfig(async ({ command, mode }) => {
   return {
     base: './',
     optimizeDeps: {
-      exclude: isBuild ? [] : ['@wot-ui/ui', 'uni-echarts'],
+      exclude: isBuild
+        ? []
+        : ['@wot-ui/ui', 'uni-echarts'],
     },
     resolve: {
       alias: {
@@ -61,7 +63,9 @@ export default defineConfig(async ({ command, mode }) => {
       // https://github.com/uni-helper/vite-plugin-uni-components
       UniHelperComponents({
         dts: 'types/_components.d.ts',
-        resolvers: [WotV2Resolver()],
+        resolvers: [
+          WotV2Resolver(),
+        ],
       }),
       // https://github.com/uni-ku/root
       UniKuRoot(),
@@ -88,7 +92,12 @@ export default defineConfig(async ({ command, mode }) => {
           'uni-app',
           {
             from: 'alova/client',
-            imports: ['usePagination', 'useRequest', 'useWatcher', 'useForm'],
+            imports: [
+              'usePagination',
+              'useRequest',
+              'useWatcher',
+              'useForm',
+            ],
           },
           {
             from: '@wot-ui/router',
